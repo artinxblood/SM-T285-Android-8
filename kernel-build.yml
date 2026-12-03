@@ -1,0 +1,41 @@
+
+name: Build SM-T285 Kernel
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            git make gcc g++ bc bison flex \
+            libssl-dev libncurses-dev \
+            device-tree-compiler python3
+
+      - name: Clone kernel source
+        run: |
+          git clone --depth=1 \
+            https://github.com/Vagr9K/kernel_samsung_gtexslte.git kernel
+
+      - name: Check build requirements
+        run: |
+          cd kernel
+          echo "Checking kernel source..."
+          test -f arch/arm/configs/gtexslte_defconfig
+          test -x build_kernel.sh
+          echo "Kernel source is ready."
+          echo "Required legacy ARM EABI 4.8 toolchain is not configured yet."
+          
+      - name: Upload source information
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-source-check
+          path: kernel/arch/arm/configs/gtexslte_defconfig
