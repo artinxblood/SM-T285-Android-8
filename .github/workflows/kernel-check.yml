@@ -1,0 +1,40 @@
+
+name: SM-T285 Kernel Source Check
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Project
+        uses: actions/checkout@v4
+
+      - name: Download Kernel Source
+        run: |
+          git clone --depth 1 \
+            https://github.com/Vagr9K/kernel_samsung_gtexslte.git \
+            kernel-source
+
+      - name: Inspect Kernel
+        run: |
+          cd kernel-source
+
+          echo "=== DEVICE ==="
+          echo "Samsung SM-T285"
+
+          echo "=== DEFCONFIG ==="
+          find . -name '*gtexslte*defconfig'
+
+          echo "=== BUILD SCRIPT ==="
+          ls -lh build_kernel.sh
+
+          echo "=== COMPILER SETTINGS ==="
+          grep -nE 'CROSS_COMPILE|PLATFORM|DEFCONFIG' build_kernel.sh
+
+          echo "=== SOURCE SIZE ==="
+          du -sh .
+
+          echo "=== KERNEL SOURCE CHECK COMPLETE ==="
