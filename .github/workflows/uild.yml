@@ -1,0 +1,25 @@
+
+name: SM-T285 Build Environment Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Build Server
+        run: |
+          echo "SM-T285 Android Porting"
+          echo "CPU:"
+          nproc
+          echo "RAM:"
+          free -h
+          echo "Storage:"
+          df -h /
+          echo "System:"
+          uname -a
