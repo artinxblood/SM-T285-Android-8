@@ -1,0 +1,1 @@
+# SM-T285-Android-8
